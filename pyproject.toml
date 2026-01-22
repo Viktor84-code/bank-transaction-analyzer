@@ -22,3 +22,15 @@ dev = [
     "isort (>=7.0.0,<8.0.0)",
     "mypy (>=1.19.1,<2.0.0)"
 ]
+[tool.black]
+line-length = 119
+extend-exclude = '\.git'
+
+[tool.isort]
+profile = "black"
+line_length = 119
+
+[tool.mypy]
+disallow_untyped_defs = true
+warn_return_any = true
+exclude = "venv"
