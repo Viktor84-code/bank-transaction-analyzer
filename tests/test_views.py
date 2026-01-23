@@ -5,7 +5,7 @@
 import json
 import pytest
 from datetime import datetime
-from src.views import main_page
+from src.views import main_page, events_page
 from unittest.mock import Mock, patch
 import pandas as pd
 import json
@@ -179,3 +179,128 @@ def test_main_page_exception_handling():
         assert "error" in data
         assert "Тестовое исключение" in data["error"]
         assert data["date_time"] == "2024-01-15 14:30:00"
+
+
+# ТЕСТЫ ДЛЯ EVENTS_PAGE
+
+def test_events_page_basic():
+    """Базовый тест для страницы событий."""
+    with patch('src.views.load_transactions_from_excel') as mock_load:
+        # Тестовые данные
+        test_df = pd.DataFrame({
+            'Дата операции': pd.to_datetime(['2024-01-10', '2024-01-15', '2024-01-20']),
+            'Категория': ['Супермаркеты', 'Кафе', 'Супермаркеты'],
+            'Сумма операции': [1500.0, -500.0, 2000.0],  # Отрицательное = поступление
+            'Статус': ['OK', 'OK', 'OK']
+        })
+        mock_load.return_value = test_df
+
+        result = events_page("2024-01-15", "M")
+        data = json.loads(result)
+
+        # Проверяем структуру ответа
+        assert "expenses" in data
+        assert "income" in data
+        assert "currency_rates" in data
+        assert "stock_prices" in data
+        assert isinstance(data["expenses"]["total_amount"], (int, float))
+
+
+def test_events_page_different_periods():
+    """Тест разных периодов."""
+    with patch('src.views.load_transactions_from_excel') as mock_load:
+        test_df = pd.DataFrame({
+            'Дата операции': pd.to_datetime(['2024-01-01', '2024-01-15']),
+            'Категория': ['Тест', 'Тест2'],
+            'Сумма операции': [1000.0, 2000.0],
+            'Статус': ['OK', 'OK']
+        })
+        mock_load.return_value = test_df
+
+        periods = ["W", "M", "Y", "ALL"]
+        for period in periods:
+            result = events_page("2024-01-15", period)
+            data = json.loads(result)
+            assert isinstance(data, dict)
+
+
+def test_events_page_empty_data():
+    """Тест когда нет данных."""
+    with patch('src.views.load_transactions_from_excel') as mock_load:
+        mock_load.return_value = pd.DataFrame()  # Пустой DataFrame
+
+        result = events_page("2024-01-15", "M")
+        data = json.loads(result)
+
+        # Должен вернуть ошибку или пустые данные
+        assert "error" in data or data["expenses"]["total_amount"] == 0
+
+
+def test_events_page_invalid_date():
+    """Тест неверного формата даты."""
+    result = events_page("неправильная-дата", "M")
+    data = json.loads(result)
+
+    assert "error" in data
+
+
+def test_events_page_expenses_calculation():
+    """Тест расчета расходов."""
+    with patch('src.views.load_transactions_from_excel') as mock_load:
+        # Только расходы (положительные суммы)
+        test_df = pd.DataFrame({
+            'Дата операции': pd.to_datetime(['2024-01-10', '2024-01-15']),
+            'Категория': ['Супермаркеты', 'Кафе'],
+            'Сумма операции': [1500.0, 500.0],  # Только расходы
+            'Статус': ['OK', 'OK']
+        })
+        mock_load.return_value = test_df
+
+        result = events_page("2024-01-15", "M")
+        data = json.loads(result)
+
+        # Расходы должны быть 2000, доходы 0
+        assert data["expenses"]["total_amount"] == 2000.0
+        assert data["income"]["total_amount"] == 0.0
+
+
+def test_events_page_income_calculation():
+    """Тест расчета поступлений."""
+    with patch('src.views.load_transactions_from_excel') as mock_load:
+        # Только поступления (отрицательные суммы)
+        test_df = pd.DataFrame({
+            'Дата операции': pd.to_datetime(['2024-01-10', '2024-01-15']),
+            'Категория': ['Зарплата', 'Кешбэк'],
+            'Сумма операции': [-50000.0, -1000.0],  # Только поступления
+            'Статус': ['OK', 'OK']
+        })
+        mock_load.return_value = test_df
+
+        result = events_page("2024-01-15", "M")
+        data = json.loads(result)
+
+        # Поступления должны быть 51000, расходы 0
+        assert data["income"]["total_amount"] == 51000.0
+        assert data["expenses"]["total_amount"] == 0.0
+
+
+def test_events_page_api_functions_used():
+    """Тест что используются функции API (валюты, акции)."""
+    with patch('src.views.load_transactions_from_excel') as mock_load:
+        with patch('src.views.format_currency_rates') as mock_currency:
+            with patch('src.views.format_stock_prices') as mock_stocks:
+                mock_load.return_value = pd.DataFrame({
+                    'Дата операции': pd.to_datetime(['2024-01-10']),
+                    'Категория': ['Тест'],
+                    'Сумма операции': [1000.0],
+                    'Статус': ['OK']
+                })
+                mock_currency.return_value = [{"currency": "USD", "rate": 75.0}]
+                mock_stocks.return_value = [{"stock": "AAPL", "price": 185.0}]
+
+                result = events_page("2024-01-15", "M")
+                data = json.loads(result)
+
+                # Проверяем что API функции были вызваны
+                mock_currency.assert_called_once()
+                mock_stocks.assert_called_once()
