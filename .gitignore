@@ -110,3 +110,5 @@ cython_debug/
 .spyproject
 .ruff_cache/
 .pypirc
+data/
+.idea/
