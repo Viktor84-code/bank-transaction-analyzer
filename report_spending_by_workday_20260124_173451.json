@@ -1,0 +1,17 @@
+{
+  "report_name": "spending_by_workday",
+  "period_start": "2024-01-01",
+  "period_end": "2024-03-31",
+  "workday_stats": {
+    "Рабочий день": {
+      "transaction_count": 2,
+      "total_spent": 4000.0,
+      "average_spent": 2000.0
+    },
+    "Выходной день": {
+      "transaction_count": 2,
+      "total_spent": 3500.0,
+      "average_spent": 1750.0
+    }
+  }
+}

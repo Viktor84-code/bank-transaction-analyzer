@@ -1,0 +1,5 @@
+{
+  "error": "time data 'невалидная-дата' does not match format '%Y-%m-%d %H:%M:%S'",
+  "report_name": "spending_by_category",
+  "category": "Супермаркеты"
+}

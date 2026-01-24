@@ -1,0 +1,45 @@
+{
+  "report_name": "spending_by_weekday",
+  "period_start": "2024-01-01",
+  "period_end": "2024-03-31",
+  "total_days_in_period": 90,
+  "total_transactions": 4,
+  "total_spent": 7500.0,
+  "weekday_stats": {
+    "Понедельник": {
+      "total_spent": 1000.0,
+      "transaction_count": 1,
+      "average_spent": 1000.0
+    },
+    "Вторник": {
+      "total_spent": 3000.0,
+      "transaction_count": 1,
+      "average_spent": 3000.0
+    },
+    "Среда": {
+      "total_spent": 0.0,
+      "transaction_count": 0,
+      "average_spent": 0.0
+    },
+    "Четверг": {
+      "total_spent": 0.0,
+      "transaction_count": 0,
+      "average_spent": 0.0
+    },
+    "Пятница": {
+      "total_spent": 0.0,
+      "transaction_count": 0,
+      "average_spent": 0.0
+    },
+    "Суббота": {
+      "total_spent": 3500.0,
+      "transaction_count": 2,
+      "average_spent": 1750.0
+    },
+    "Воскресенье": {
+      "total_spent": 0.0,
+      "transaction_count": 0,
+      "average_spent": 0.0
+    }
+  }
+}

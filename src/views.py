@@ -1,17 +1,13 @@
 import pandas as pd
-from src.utils import (
-    get_currency_rate,
-    get_stock_price,
-    load_transactions_from_excel,
-    parse_datetime,              # <-- ДОБАВИТЬ
-    get_greeting_by_hour,        # <-- ДОБАВИТЬ
-    filter_transactions_by_month, # <-- ДОБАВИТЬ
-    calculate_card_statistics,    # <-- ДОБАВИТЬ
-    get_top_transactions_by_amount, # <-- ДОБАВИТЬ
-    format_currency_rates,       # <-- ДОБАВИТЬ
-    format_stock_prices          # <-- ДОБАВИТЬ
-)
 
+from src.utils import calculate_card_statistics  # <-- ДОБАВИТЬ
+from src.utils import filter_transactions_by_month  # <-- ДОБАВИТЬ
+from src.utils import format_currency_rates  # <-- ДОБАВИТЬ
+from src.utils import format_stock_prices  # <-- ДОБАВИТЬ
+from src.utils import get_greeting_by_hour  # <-- ДОБАВИТЬ
+from src.utils import get_top_transactions_by_amount  # <-- ДОБАВИТЬ
+from src.utils import parse_datetime  # <-- ДОБАВИТЬ
+from src.utils import load_transactions_from_excel
 
 """
 Модуль views.py для реализации веб-страниц.
@@ -20,9 +16,7 @@ from src.utils import (
 
 import json
 import logging
-from datetime import datetime
-from typing import Dict, Any, List
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 
 def main_page(date_time: str) -> str:
@@ -72,7 +66,7 @@ def main_page(date_time: str) -> str:
             "cards": cards_data,
             "top_transactions": top_transactions,
             "currency_rates": currency_rates,
-            "stock_prices": stock_prices
+            "stock_prices": stock_prices,
         }
 
         return json.dumps(response, ensure_ascii=False, indent=2)
@@ -80,21 +74,15 @@ def main_page(date_time: str) -> str:
     except ValueError as e:
         # Ошибка парсинга даты
         logger.error(f"Некорректный формат даты: {date_time}")
-        return json.dumps({
-            "error": str(e),
-            "received": date_time
-        }, ensure_ascii=False)
+        return json.dumps({"error": str(e), "received": date_time}, ensure_ascii=False)
 
     except Exception as e:
         # Общая ошибка
         logger.error(f"Ошибка в main_page: {e}")
-        return json.dumps({
-            "error": str(e),
-            "date_time": date_time
-        }, ensure_ascii=False, indent=2)
+        return json.dumps({"error": str(e), "date_time": date_time}, ensure_ascii=False, indent=2)
 
 
-def events_page(date_str: str, period: str = "M") -> str:
+def events_page(df: pd.DataFrame, date_str: str, period: str = "M") -> str:
     """
     Страница «События».
 
@@ -112,18 +100,17 @@ def events_page(date_str: str, period: str = "M") -> str:
     logger.info(f"Запрос страницы событий: дата={date_str}, период={period}")
 
     try:
-        # 1. Парсим дату
-        current_date = datetime.strptime(date_str, "%Y-%m-%d")
-
-        # 2. Загружаем транзакции
-        df = load_transactions_from_excel("data/operations.xlsx")
+        try:
+            # Пытаемся распарсить с временем
+            current_date = datetime.strptime(date_str, "%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            # Если не получается — пробуем без времени
+            current_date = datetime.strptime(date_str, "%Y-%m-%d")
 
         if df.empty:
-            return json.dumps({
-                "error": "Нет данных для анализа",
-                "date": date_str,
-                "period": period
-            }, ensure_ascii=False)
+            return json.dumps(
+                {"error": "Нет данных для анализа", "date": date_str, "period": period}, ensure_ascii=False
+            )
 
         # 3. Определяем диапазон дат по периоду
         if period == "W":  # Неделя
@@ -137,41 +124,35 @@ def events_page(date_str: str, period: str = "M") -> str:
             start_date = current_date.replace(month=1, day=1)
             end_date = current_date.replace(month=12, day=31)
         else:  # "ALL" - все данные до даты
-            start_date = df['Дата операции'].min()
+            start_date = df["Дата операции"].min()
             end_date = current_date
 
         # 4. Фильтруем транзакции по периоду
-        mask = (df['Дата операции'] >= start_date) & (df['Дата операции'] <= end_date)
+        mask = (df["Дата операции"] >= start_date) & (df["Дата операции"] <= end_date)
         period_transactions = df[mask].copy()
 
-        # 5. Рассчитываем расходы
-        expenses_df = period_transactions[period_transactions['Сумма операции'] > 0]
-        expenses_total = expenses_df['Сумма операции'].sum()
+        # 5. Рассчитываем расходы (положительные суммы)
+        expenses_df = period_transactions[period_transactions["Сумма операции"] > 0]
+        expenses_total = expenses_df["Сумма операции"].sum()
 
         # Группируем по категориям (топ-7)
-        expenses_by_category = expenses_df.groupby('Категория')['Сумма операции'].sum()
+        expenses_by_category = expenses_df.groupby("Категория")["Сумма операции"].sum()
         expenses_top = expenses_by_category.nlargest(7)
 
         main_expenses = []
         for category, amount in expenses_top.items():
-            main_expenses.append({
-                "category": str(category),
-                "amount": round(float(amount), 2)
-            })
+            main_expenses.append({"category": str(category), "amount": round(float(amount), 2)})
 
         # 6. Рассчитываем поступления
-        income_df = period_transactions[period_transactions['Сумма операции'] < 0]
-        income_total = abs(income_df['Сумма операции'].sum())
+        income_df = period_transactions[period_transactions["Сумма операции"] < 0]
+        income_total = abs(income_df["Сумма операции"].sum())
 
-        income_by_category = income_df.groupby('Категория')['Сумма операции'].sum().abs()
+        income_by_category = income_df.groupby("Категория")["Сумма операции"].sum().abs()
         income_top = income_by_category.nlargest(10)
 
         main_income = []
         for category, amount in income_top.items():
-            main_income.append({
-                "category": str(category),
-                "amount": round(float(amount), 2)
-            })
+            main_income.append({"category": str(category), "amount": round(float(amount), 2)})
 
         # 7. Получаем курсы валют и акции (используем существующие функции)
         currency_rates = format_currency_rates(["USD", "EUR"])
@@ -182,22 +163,15 @@ def events_page(date_str: str, period: str = "M") -> str:
             "expenses": {
                 "total_amount": round(float(expenses_total), 2),
                 "main": main_expenses,
-                "transfers_and_cash": []  # Можно добавить логику для наличных/переводов
+                "transfers_and_cash": [],  # Можно добавить логику для наличных/переводов
             },
-            "income": {
-                "total_amount": round(float(income_total), 2),
-                "main": main_income
-            },
+            "income": {"total_amount": round(float(income_total), 2), "main": main_income},
             "currency_rates": currency_rates,
-            "stock_prices": stock_prices
+            "stock_prices": stock_prices,
         }
 
         return json.dumps(response, ensure_ascii=False, indent=2)
 
     except Exception as e:
         logger.error(f"Ошибка в events_page: {e}")
-        return json.dumps({
-            "error": str(e),
-            "date": date_str,
-            "period": period
-        }, ensure_ascii=False, indent=2)
+        return json.dumps({"error": str(e), "date": date_str, "period": period}, ensure_ascii=False, indent=2)

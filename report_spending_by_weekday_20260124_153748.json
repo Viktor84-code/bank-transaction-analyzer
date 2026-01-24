@@ -1,0 +1,4 @@
+{
+  "error": "to_datetime() got an unexpected keyword argument 'infer_datetime_format'",
+  "report_name": "spending_by_weekday"
+}
