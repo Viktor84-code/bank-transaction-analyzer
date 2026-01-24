@@ -1,0 +1,5 @@
+{
+  "error": "Неверный формат даты: невалидная-дата",
+  "report_name": "spending_by_category",
+  "category": "Супермаркеты"
+}

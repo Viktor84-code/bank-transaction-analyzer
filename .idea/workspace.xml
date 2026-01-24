@@ -5,18 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8f2590b1-a370-43fe-a3f7-cb511a557603" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/reports.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_main.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_reports.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.flake8" beforeDir="false" afterPath="$PROJECT_DIR$/.flake8" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/services.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_services.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_services.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_utils.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_views.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_main.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,6 +34,18 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python tests.Python tests for tests.test_main.test_main_called_with_mocks.executor": "Run",
+    "Python tests.Python tests for tests.test_main.test_main_execution_block.executor": "Run",
+    "Python tests.Python tests for tests.test_main.test_main_file_imports.executor": "Run",
+    "Python tests.Python tests for tests.test_main.test_main_file_not_found.executor": "Run",
+    "Python tests.Python tests for tests.test_main.test_main_function_count.executor": "Run",
+    "Python tests.Python tests for tests.test_main.test_main_function_exists.executor": "Run",
+    "Python tests.Python tests for tests.test_main.test_main_has_functions.executor": "Run",
+    "Python tests.Python tests for tests.test_main.test_main_has_load_transactions.executor": "Run",
+    "Python tests.Python tests for tests.test_main.test_main_import.executor": "Run",
+    "Python tests.Python tests for tests.test_main.test_main_import_error.executor": "Debug",
+    "Python tests.Python tests for tests.test_main.test_main_module_docstring.executor": "Run",
+    "Python tests.Python tests for tests.test_main.test_main_smoke_test.executor": "Run",
     "Python tests.Python tests for tests.test_services.test_investment_bank_basic.executor": "Run",
     "Python tests.Python tests for tests.test_services.test_investment_bank_different_limits.executor": "Run",
     "Python tests.Python tests for tests.test_services.test_investment_bank_exception.executor": "Run",
@@ -72,8 +74,8 @@
     "settings.editor.selected.configurable": "vcs.Git"
   }
 }]]></component>
-  <component name="RunManager" selected="Python tests.Python tests for tests.test_services.test_investment_bank_negative_amounts">
-    <configuration name="Python tests for tests.test_services.test_investment_bank_exception" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Python tests.Python tests for tests.test_main.test_main_docstring">
+    <configuration name="Python tests for tests.test_main.test_main_as_script" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="bank-transaction-analyzer" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -84,11 +86,11 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.test_services.test_investment_bank_exception&quot;" />
+      <option name="_new_target" value="&quot;tests.test_main.test_main_as_script&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
-    <configuration name="Python tests for tests.test_services.test_investment_bank_invalid_dates" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+    <configuration name="Python tests for tests.test_main.test_main_called_with_mocks" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="bank-transaction-analyzer" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -99,11 +101,11 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.test_services.test_investment_bank_invalid_dates&quot;" />
+      <option name="_new_target" value="&quot;tests.test_main.test_main_called_with_mocks&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
-    <configuration name="Python tests for tests.test_services.test_investment_bank_negative_amounts" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+    <configuration name="Python tests for tests.test_main.test_main_docstring" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="bank-transaction-analyzer" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -114,11 +116,11 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.test_services.test_investment_bank_negative_amounts&quot;" />
+      <option name="_new_target" value="&quot;tests.test_main.test_main_docstring&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
-    <configuration name="Python tests for tests.test_services.test_search_by_person_transfers" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+    <configuration name="Python tests for tests.test_main.test_main_file_not_found" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="bank-transaction-analyzer" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -129,11 +131,11 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.test_services.test_search_by_person_transfers&quot;" />
+      <option name="_new_target" value="&quot;tests.test_main.test_main_file_not_found&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
-    <configuration name="Python tests for tests.test_services.test_search_by_phone_json_dumps_exception_fixed" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+    <configuration name="Python tests for tests.test_main.test_main_import_error" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="bank-transaction-analyzer" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -144,17 +146,17 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.test_services.test_search_by_phone_json_dumps_exception_fixed&quot;" />
+      <option name="_new_target" value="&quot;tests.test_main.test_main_import_error&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python tests.Python tests for tests.test_services.test_investment_bank_negative_amounts" />
-        <item itemvalue="Python tests.Python tests for tests.test_services.test_investment_bank_invalid_dates" />
-        <item itemvalue="Python tests.Python tests for tests.test_services.test_search_by_person_transfers" />
-        <item itemvalue="Python tests.Python tests for tests.test_services.test_investment_bank_exception" />
-        <item itemvalue="Python tests.Python tests for tests.test_services.test_search_by_phone_json_dumps_exception_fixed" />
+        <item itemvalue="Python tests.Python tests for tests.test_main.test_main_docstring" />
+        <item itemvalue="Python tests.Python tests for tests.test_main.test_main_as_script" />
+        <item itemvalue="Python tests.Python tests for tests.test_main.test_main_file_not_found" />
+        <item itemvalue="Python tests.Python tests for tests.test_main.test_main_import_error" />
+        <item itemvalue="Python tests.Python tests for tests.test_main.test_main_called_with_mocks" />
       </list>
     </recent_temporary>
   </component>
