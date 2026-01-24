@@ -182,7 +182,6 @@ def investment_bank(month: str, transactions: List[Dict[str, Any]], limit: int) 
     """
     import json
     import logging
-    from datetime import datetime
 
     logger = logging.getLogger(__name__)
     logger.info(f"Расчёт инвесткопилки за {month} с лимитом {limit}₽")

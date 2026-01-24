@@ -221,8 +221,8 @@ def test_investment_bank_exception():
     assert result == 0.0
 
 
-from unittest.mock import patch
 import json
+from unittest.mock import patch
 
 
 def test_search_by_phone_json_dumps_exception_fixed():
@@ -247,6 +247,7 @@ def test_search_by_phone_json_dumps_exception_fixed():
 
     # Подменяем в модуле services
     import src.services
+
     original_services_dumps = src.services.json.dumps
     src.services.json.dumps = smart_mock_dumps
 
@@ -258,7 +259,7 @@ def test_search_by_phone_json_dumps_exception_fixed():
                 "Описание": "Оплата по номеру +7 999 123-45-67",
                 "Категория": "Переводы",
                 "Дата операции": "2024-01-01",
-                "Сумма операции": 1000
+                "Сумма операции": 1000,
             }
         ]
 
@@ -269,7 +270,6 @@ def test_search_by_phone_json_dumps_exception_fixed():
         assert "Искусственное исключение" in result["error"]
 
         print(f"✅ search_by_phone тест пройден!")
-        return True
 
     finally:
         # Восстанавливаем
@@ -278,17 +278,13 @@ def test_search_by_phone_json_dumps_exception_fixed():
 
 def test_profitable_cashback_categories_empty_month():
     """Тестируем случай когда в указанном месяце нет транзакций"""
-    from src.services import profitable_cashback_categories
     import json
+
+    from src.services import profitable_cashback_categories
 
     # Данные за другой месяц
     data_wrong_month = [
-        {
-            "Дата операции": "2024-02-01",  # ФЕВРАЛЬ
-            "Категория": "Еда",
-            "Сумма операции": 1000,
-            "Кешбэк": 50
-        }
+        {"Дата операции": "2024-02-01", "Категория": "Еда", "Сумма операции": 1000, "Кешбэк": 50}  # ФЕВРАЛЬ
     ]
 
     result_str = profitable_cashback_categories(data_wrong_month, 2024, 1)  # Ищем ЯНВАРЬ
@@ -304,22 +300,18 @@ def test_profitable_cashback_categories_empty_month():
 
 def test_profitable_cashback_categories_skip_invalid_dates():
     """Тестируем пропуск транзакций с неверными датами"""
-    from src.services import profitable_cashback_categories
     import json
+
+    from src.services import profitable_cashback_categories
 
     data_with_invalid = [
         {
             "Дата операции": "не дата",
             "Категория": "Еда",
             "Сумма операции": 1000,
-            "Кешбэк": 50  # Это поле ИГНОРИРУЕТСЯ!
+            "Кешбэк": 50,  # Это поле ИГНОРИРУЕТСЯ!
         },
-        {
-            "Дата операции": "2024-01-15",
-            "Категория": "Еда",
-            "Сумма операции": 1000,
-            "Кешбэк": 50  # Игнорируется!
-        },
+        {"Дата операции": "2024-01-15", "Категория": "Еда", "Сумма операции": 1000, "Кешбэк": 50},  # Игнорируется!
     ]
 
     result_str = profitable_cashback_categories(data_with_invalid, 2024, 1)
