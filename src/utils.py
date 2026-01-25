@@ -71,7 +71,7 @@ def get_currency_rate(currency: str, api_key: Optional[str] = None) -> float:
         return 1.0
 
 
-def load_transactions_from_excel(file_path: str = "data/operations.xlsx")-> pd.DataFrame:
+def load_transactions_from_excel(file_path: str = "data/operations.xlsx") -> pd.DataFrame:
     """
     Загружает транзакции из Excel файла.
     Возвращает pandas DataFrame.
