@@ -65,8 +65,10 @@ def save_report_to_file(filename: Optional[str] = None):
     """
 
     def decorator(func):
+        """Декоратор функции для сохранения результатов в файл."""
         @wraps(func)
         def wrapper(*args, **kwargs):
+            """Обёртка, которая выполняет функцию и сохраняет результат."""
             # Вызываем функцию и получаем результат
             result = func(*args, **kwargs)
 

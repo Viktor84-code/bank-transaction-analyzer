@@ -1,5 +1,0 @@
-{
-  "error": "strptime() takes exactly 2 arguments (1 given)",
-  "report_name": "spending_by_category",
-  "category": "Супермаркеты"
-}

@@ -219,7 +219,7 @@ def investment_bank(month: str, transactions: List[Dict[str, Any]], limit: int) 
             if remainder == 0:
                 rounding = limit  # Если уже кратно лимиту - округляем до следующего
             else:
-                rounding = limit - remainder
+                rounding = int(limit - remainder)
 
             total_investment += rounding
             processed_count += 1

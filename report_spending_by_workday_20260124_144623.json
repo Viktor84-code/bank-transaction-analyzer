@@ -1,4 +1,0 @@
-{
-  "error": "time data '2024-03-31' does not match format '%Y-%m-%d %H:%M:%S'",
-  "report_name": "spending_by_workday"
-}
